@@ -14,11 +14,12 @@ import {
 } from "@/lib/bhishiStore";
 import { useAuth } from "@/hooks/useAuth";
 import BhishiLayout from "@/components/BhishiLayout";
+import BrandLogo from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import AppPagination from "@/components/AppPagination";
 import { usePagination } from "@/hooks/usePagination";
-import { Plus, Users, CalendarDays, IndianRupee, TrendingUp, Search, MoreVertical, Pencil, Trash2, FileCheck } from "lucide-react";
+import { Plus, Users, CalendarDays, IndianRupee, TrendingUp, Search, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -244,9 +245,7 @@ const Bhishi = () => {
       {/* Empty state */}
       {list.length === 0 && (
         <div className="glass-card p-8 text-center animate-fade-in-up">
-          <div className="h-14 w-14 rounded-2xl gradient-primary grid place-items-center mx-auto mb-4 shadow-lg shadow-primary/20">
-            <FileCheck className="w-7 h-7 text-primary-foreground" />
-          </div>
+          <BrandLogo className="h-16 w-16 mx-auto mb-4 drop-shadow-lg" />
           <h3 className="font-display font-semibold text-base mb-1">No Bhishi yet</h3>
           <p className="text-sm text-muted-foreground mb-4">Create your first Bhishi to start managing.</p>
           <Button className="gap-2" onClick={() => setShowForm(true)}>

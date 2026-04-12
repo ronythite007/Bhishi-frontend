@@ -2,13 +2,14 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Fund } from "@/lib/store";
 import FundDashboard from "@/components/FundDashboard";
-import { Plus, ArrowLeft, Coins, Search, MoreVertical, Pencil, Trash2, Menu, House, FolderOpen, Sun, Moon, Palette, LogOut, CircleUserRound, Users, CalendarDays, IndianRupee, TrendingUp, FileCheck } from "lucide-react";
+import { Plus, ArrowLeft, Search, MoreVertical, Pencil, Trash2, Menu, House, FolderOpen, Sun, Moon, Palette, LogOut, CircleUserRound, Users, CalendarDays, IndianRupee, TrendingUp, FileCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import AppPagination from "@/components/AppPagination";
 import { usePagination } from "@/hooks/usePagination";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/apiClient";
+import BrandLogo from "@/components/BrandLogo";
 import {
   Dialog,
   DialogContent,
@@ -184,9 +185,7 @@ const Index = () => {
     return (
       <div className="min-h-screen grid place-items-center">
         <div className="flex flex-col items-center gap-3 text-muted-foreground">
-          <div className="h-12 w-12 rounded-xl gradient-primary grid place-items-center shadow-lg shadow-primary/20 animate-pulse">
-            <Coins className="w-6 h-6 text-primary-foreground" />
-          </div>
+          <BrandLogo className="h-12 w-12 animate-pulse drop-shadow" />
           <p className="text-sm">Loading funds from server...</p>
         </div>
       </div>
@@ -203,9 +202,7 @@ const Index = () => {
             onClick={goHome}
             aria-label="Go to home"
           >
-            <div className="h-9 w-9 rounded-lg gradient-primary grid place-items-center shadow-lg shadow-primary/20">
-              <Coins className="w-5 h-5 text-primary-foreground" />
-            </div>
+            <BrandLogo className="h-10 w-10 drop-shadow" />
             <div>
               <p className="font-display font-semibold leading-none">Chitti Bhishi</p>
               <p className="text-xs text-muted-foreground">Smart chit management</p>
@@ -447,9 +444,7 @@ const Index = () => {
 
             {funds.length === 0 && (
               <div className="glass-card p-8 text-center animate-fade-in-up">
-                <div className="h-14 w-14 rounded-2xl gradient-primary grid place-items-center mx-auto mb-4 shadow-lg shadow-primary/20">
-                  <Coins className="w-7 h-7 text-primary-foreground" />
-                </div>
+                <BrandLogo className="h-16 w-16 mx-auto mb-4 drop-shadow-lg" />
                 <h3 className="font-display font-semibold text-base mb-1">No funds yet</h3>
                 <p className="text-sm text-muted-foreground mb-4">Create your first chit fund to get started.</p>
                 <Button className="gap-2" onClick={() => setShowForm(true)}>

@@ -1,10 +1,11 @@
 import { useState, FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Coins, Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Login() {
   const { signIn } = useAuth();
@@ -37,9 +38,7 @@ export default function Login() {
       <div className="w-full max-w-sm space-y-6">
         {/* Logo */}
         <div className="text-center space-y-2">
-          <div className="h-14 w-14 rounded-xl gradient-primary grid place-items-center mx-auto shadow-lg shadow-primary/20">
-            <Coins className="w-7 h-7 text-primary-foreground" />
-          </div>
+          <BrandLogo className="h-16 w-16 mx-auto drop-shadow-lg" />
           <h1 className="text-2xl font-display font-bold">Welcome Back</h1>
           <p className="text-muted-foreground text-sm">Sign in to manage your chit funds</p>
         </div>

@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Coins, ArrowLeft, Menu, House, Search, FileCheck, CircleUserRound, Palette, Sun, Moon, LogOut, Plus, FolderOpen } from "lucide-react";
+import { ArrowLeft, Menu, House, Search, FileCheck, CircleUserRound, Palette, Sun, Moon, LogOut, Plus, FolderOpen } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useState, useEffect } from "react";
+import BrandLogo from "@/components/BrandLogo";
 
 interface BackToProps {
   label: string;
@@ -54,9 +55,7 @@ export default function BhishiLayout({ children, showBackTo }: Props) {
             onClick={() => navigate("/")}
             aria-label="Go to home"
           >
-            <div className="h-9 w-9 rounded-lg gradient-primary grid place-items-center shadow-lg shadow-primary/20">
-              <Coins className="w-5 h-5 text-primary-foreground" />
-            </div>
+            <BrandLogo className="h-10 w-10 drop-shadow" />
             <div>
               <p className="font-display font-semibold leading-none">Chitti Bhishi</p>
               <p className="text-xs text-muted-foreground">Smart chit management</p>

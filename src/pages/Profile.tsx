@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, User, Mail, Phone, Building2, KeyRound, Eye, EyeOff, Coins } from "lucide-react";
+import { ArrowLeft, User, Mail, Phone, Building2, KeyRound, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Profile() {
   const { user, updatePassword } = useAuth();
@@ -42,9 +43,7 @@ export default function Profile() {
             onClick={() => navigate("/")}
             aria-label="Go to home"
           >
-            <div className="h-9 w-9 rounded-lg gradient-primary grid place-items-center shadow-lg shadow-primary/20">
-              <Coins className="w-5 h-5 text-primary-foreground" />
-            </div>
+            <BrandLogo className="h-10 w-10 drop-shadow" />
             <div>
               <p className="font-display font-semibold leading-none">Chitti Bhishi</p>
               <p className="text-xs text-muted-foreground">Smart chit management</p>
