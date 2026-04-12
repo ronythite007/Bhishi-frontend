@@ -1,4 +1,22 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/$/, "");
+function normalizeApiBaseUrl(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+
+  const noTrailingSlash = trimmed.replace(/\/$/, "");
+
+  if (/^https?:\/\//i.test(noTrailingSlash)) {
+    return noTrailingSlash;
+  }
+
+  if (noTrailingSlash.startsWith("/")) {
+    return noTrailingSlash;
+  }
+
+  // Treat bare hosts like "example.com" as https URLs to avoid relative URL resolution.
+  return `https://${noTrailingSlash}`;
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL ?? "");
 
 export function toApiUrl(path: string): string {
   if (!API_BASE_URL) return path;
