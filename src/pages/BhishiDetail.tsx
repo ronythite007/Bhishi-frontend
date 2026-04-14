@@ -21,6 +21,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import AppPagination from "@/components/AppPagination";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   ArrowLeft,
   Users,
   CalendarDays,
@@ -63,7 +70,6 @@ const BhishiDetail = () => {
   const [editContact, setEditContact] = useState("");
   const [editShares, setEditShares] = useState("1");
   const [membersPage, setMembersPage] = useState(1);
-  const [monthsPage, setMonthsPage] = useState(1);
 
   useEffect(() => {
     const all = loadAllBhishi();
@@ -306,12 +312,7 @@ const BhishiDetail = () => {
   };
 
   const renderMonths = () => {
-    const MONTHS_PAGE_SIZE = 6;
     const sortedMonths = [...bhishi.months].sort((a, b) => a.monthNumber - b.monthNumber);
-    const totalMonthPages = Math.max(1, Math.ceil(sortedMonths.length / MONTHS_PAGE_SIZE));
-    const safeMonthsPage = Math.min(monthsPage, totalMonthPages);
-    const pagedMonths = sortedMonths.slice((safeMonthsPage - 1) * MONTHS_PAGE_SIZE, safeMonthsPage * MONTHS_PAGE_SIZE);
-    const goToMonthPage = (p: number) => setMonthsPage(Math.min(Math.max(p, 1), totalMonthPages));
 
     const formatMonthLabel = (monthNum: number) => {
       const base = new Date();
@@ -330,54 +331,28 @@ const BhishiDetail = () => {
           </Button>
         </div>
       ) : (
-        <>
-          <div className="space-y-2">
-            {pagedMonths.map((m) => {
-              const paid = m.attendance.filter((a) => a.paid).length;
-              const total = m.attendance.length;
-              const collected = m.attendance.filter((a) => a.paid).length * bhishi.sharePrice;
-              const totalPool = total * bhishi.sharePrice;
+        <div className="glass-card p-4">
+          <div className="flex justify-center">
+            <Select onValueChange={(value) => navigate(`/bhishi/${bhishiId}/month/${value}`)}>
+              <SelectTrigger className="h-8 w-[170px] text-xs bg-secondary/30 border-border/50">
+                <SelectValue placeholder="Add a month" />
+              </SelectTrigger>
+              <SelectContent>
+                {sortedMonths.map((m) => {
+                  const paid = m.attendance.filter((a) => a.paid).length;
+                  const total = m.attendance.length;
+                  const status = m.boli ? `Done · ${m.boli.winnerName} won` : `${paid}/${total} paid`;
 
-              return (
-                <button
-                  key={m.monthNumber}
-                  onClick={() => navigate(`/bhishi/${bhishiId}/month/${m.monthNumber}`)}
-                  className="relative overflow-hidden w-full glass-card p-4 text-left hover:border-primary/50 transition-colors flex items-center justify-between"
-                >
-                  {m.boli && (
-                    <div className="absolute right-0 top-0">
-                      <div className="bg-primary text-primary-foreground text-[10px] font-semibold uppercase tracking-wide px-3 py-1 rounded-bl-md shadow-md">
-                        Done
-                      </div>
-                    </div>
-                  )}
-                  <div>
-                    <h3 className="font-display font-semibold">{formatMonthLabel(m.monthNumber)}</h3>
-                    <div className="flex gap-3 text-xs text-muted-foreground mt-1">
-                      <span>{paid}/{total} paid</span>
-                      {m.uchals.length > 0 && <span className="text-yellow-500">Has Uchal</span>}
-                      <span className="text-primary font-medium">
-                        ₹{collected.toLocaleString()} / ₹{totalPool.toLocaleString()}
-                      </span>
-                    </div>
-                    {m.boli && (
-                      <p className="text-xs text-primary mt-1">{m.boli.winnerName} won · Bid ₹{m.boli.winningBid.toLocaleString()}</p>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+                  return (
+                    <SelectItem key={m.monthNumber} value={String(m.monthNumber)}>
+                      {formatMonthLabel(m.monthNumber)} · {status}
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
           </div>
-
-          {sortedMonths.length > MONTHS_PAGE_SIZE && (
-            <div className="mt-3 space-y-2">
-              <p className="text-xs text-muted-foreground text-center">
-                Showing {(safeMonthsPage - 1) * MONTHS_PAGE_SIZE + 1}-{Math.min(safeMonthsPage * MONTHS_PAGE_SIZE, sortedMonths.length)} of {sortedMonths.length} months
-              </p>
-              <AppPagination page={safeMonthsPage} totalPages={totalMonthPages} onPageChange={goToMonthPage} />
-            </div>
-          )}
-        </>
+        </div>
       )}
 
       {/* navigation is handled by bottom Back to Bhishi button */}
