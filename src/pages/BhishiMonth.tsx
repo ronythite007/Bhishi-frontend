@@ -5,6 +5,7 @@ import {
   loadAllBhishi,
   saveAllBhishi,
   generateBhishiId,
+  normalizeBhishiAttendance,
   expandShareIds,
   totalShares,
   targetPot,
@@ -93,26 +94,7 @@ const BhishiMonth = () => {
       return;
     }
 
-    const normalizedAttendance = bhishi.members.map((member) => {
-      const existing = md.attendance.find((a) => a.memberId === member.id);
-      return existing ? existing : { memberId: member.id, paid: false };
-    });
-
-    const hasAllMembers = normalizedAttendance.length === bhishi.members.length;
-    const allPaid = normalizedAttendance.length > 0 && normalizedAttendance.every((a) => a.paid);
-
-    if (hasAllMembers && allPaid && !md.boli) {
-      const resetAttendance = normalizedAttendance.map((a) => ({ ...a, paid: false }));
-      const updated: Bhishi = {
-        ...bhishi,
-        months: bhishi.months.map((m) =>
-          m.monthNumber !== monthNumber ? m : { ...m, attendance: resetAttendance }
-        ),
-      };
-      persist(updated);
-      setAttendanceInitialized(true);
-      return;
-    }
+    const normalizedAttendance = normalizeBhishiAttendance(bhishi.members, md.attendance);
 
     const attendanceKey = JSON.stringify(md.attendance);
     const normalizedKey = JSON.stringify(normalizedAttendance);

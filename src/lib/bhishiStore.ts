@@ -14,6 +14,16 @@ export interface AttendanceEntry {
   paid: boolean;
 }
 
+export function normalizeBhishiAttendance(
+  members: BhishiMember[],
+  attendance: AttendanceEntry[],
+): AttendanceEntry[] {
+  return members.map((member) => {
+    const existing = attendance.find((entry) => entry.memberId === member.id);
+    return existing ?? { memberId: member.id, paid: false };
+  });
+}
+
 export interface UchalEntry {
   id: string;
   memberId: string;
